@@ -461,7 +461,8 @@
     };
 
     function isAdmin(user) {
-      return user && ADMIN_ROLES.includes(user.role);
+      return user && user.role && ADMIN_ROLES.includes(String(user.role).trim());
+
     }
 
     function phoneToEmail(phone) {
