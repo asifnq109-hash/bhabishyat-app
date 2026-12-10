@@ -1001,8 +1001,7 @@
     function openMemberModal(memberId = null) {
       if (!isAdmin(currentUser)) return;
       const m = memberId ? dataState.members.find(x => x.id === memberId) : null;
-      const roles = ['সাধারণ সদস্য', ...ADMIN_ROLES];
-
+      const roles = ['সাধারণ সদস্য', 'সভাপতি', 'ক্যাশিয়ার', 'অফিস সম্পাদক', 'কার্যকরী সদস্য'];
       openModal(m ? 'সদস্যের তথ্য সম্পাদনা' : 'নতুন সদস্য ও লগইন তৈরি করুন', `
         <form onsubmit="saveMember(event, '${memberId || ''}')">
           <div class="form-group">
