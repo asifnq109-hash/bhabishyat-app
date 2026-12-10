@@ -1051,14 +1051,26 @@
       if (!isAdmin(currentUser)) return;
       const m = dataState.members.find(x => x.id === memberId);
       if (!m) return;
-      if (!confirm(`আপনি কি নিশ্চিতভাবে "${m.name}"-কে ডিলিট করতে চান?`)) return;
+      if (!confirm(`আপনি কি নিশ্চিতভাবে "${m.name}" এবং তার সকল সঞ্চয় ও ঋণের হিসাব ডিলিট করতে চান?`)) return;
       try {
+        const memberSavings = dataState.savings.filter(s => s.memberId === memberId);
+        for (const s of memberSavings) {
+          await deleteDoc(doc(db, 'savings', s.id));
+        }
+        const memberLoans = dataState.loans.filter(l => l.memberId === memberId);
+        for (const l of memberLoans) {
+          await deleteDoc(doc(db, 'loans', l.id));
+        }
+        const memberInstallments = dataState.installments.filter(ins => ins.memberId === memberId);
+        for (const ins of memberInstallments) {
+          await deleteDoc(doc(db, 'installments', ins.id));
+        }
         await deleteDoc(doc(db, 'members', memberId));
         if (m.uid) {
           await deleteDoc(doc(db, 'users', m.uid));
         }
         if (typeof closeModal === 'function') closeModal();
-        showToast('সদস্য ডিলিট করা হয়েছে');
+        showToast('সদস্য ও তার সকল হিসাব ডিলিট করা হয়েছে');
       } catch (err) {
         showToast('ডিলিট করতে সমস্যা হয়েছে: ' + err.message);
       }
