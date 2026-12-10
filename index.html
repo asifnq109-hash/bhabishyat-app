@@ -998,7 +998,7 @@
       `;
     }
 
-    function openMemberModal(memberId = null) {
+        function openMemberModal(memberId = null) {
       if (!isAdmin(currentUser)) return;
       const m = memberId ? dataState.members.find(x => x.id === memberId) : null;
       const roles = ['সাধারণ সদস্য', 'সভাপতি', 'ক্যাশিয়ার', 'অফিস সম্পাদক', 'কার্যকরী সদস্য'];
@@ -1017,10 +1017,10 @@
             <input id="mPhone" class="form-control" type="tel" required ${m ? 'readonly' : ''} value="${esc(m ? m.phone : '')}" />
           </div>
           ${!m ? `
-            <div class="form-group">
-              <label>প্রাথমিক লগইন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) *</label>
-              <input id="mPassword" class="form-control" type="text" minlength="6" required value="123456" />
-            </div>
+          <div class="form-group">
+            <label>প্রাথমিক লগইন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) *</label>
+            <input id="mPassword" class="form-control" type="text" minlength="6" required value="123456" />
+          </div>
           ` : ''}
           <div class="grid-2">
             <div class="form-group">
@@ -1042,8 +1042,26 @@
             <input id="mAddress" class="form-control" required value="${esc(m ? m.address : 'সাইলামপুর, নকলা, শেরপুর')}" />
           </div>
           <button id="saveMemberBtn" type="submit" class="btn btn-primary btn-block">সংরক্ষণ করুন</button>
+          ${m ? `<button type="button" class="btn btn-soft-danger btn-block" style="margin-top:8px;" onclick="deleteMember('${m.id}')">🗑️ সদস্য ডিলিট করুন</button>` : ''}
         </form>
       `);
+    }
+
+    async function deleteMember(memberId) {
+      if (!isAdmin(currentUser)) return;
+      const m = dataState.members.find(x => x.id === memberId);
+      if (!m) return;
+      if (!confirm(`আপনি কি নিশ্চিতভাবে "${m.name}"-কে ডিলিট করতে চান?`)) return;
+      try {
+        await deleteDoc(doc(db, 'members', memberId));
+        if (m.uid) {
+          await deleteDoc(doc(db, 'users', m.uid));
+        }
+        if (typeof closeModal === 'function') closeModal();
+        showToast('সদস্য ডিলিট করা হয়েছে');
+      } catch (err) {
+        showToast('ডিলিট করতে সমস্যা হয়েছে: ' + err.message);
+      }
     }
 
     async function saveMember(e, memberId) {
