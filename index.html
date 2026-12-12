@@ -873,73 +873,95 @@
       const recentLedger = buildUnifiedLedger().slice(0, 5);
 
       return `
-        <div class="card" style="background:linear-gradient(135deg, #0F7B46, #15803D); color:#fff;">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div class="card" style="background:linear-gradient(135deg, #065F46 0%, #0F7B46 55%, #047857 100%); color:#fff; border:none; box-shadow:0 12px 26px rgba(6,95,70,0.28); position:relative; overflow:hidden;">
+          <div style="position:absolute; right:-24px; top:-24px; width:115px; height:115px; border-radius:50%; background:rgba(255,255,255,0.08);"></div>
+          <div style="position:absolute; left:-30px; bottom:-35px; width:95px; height:95px; border-radius:50%; background:rgba(255,255,255,0.06);"></div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:1;">
             <div>
-              <div style="font-size:12px; opacity:0.9;">স্বাগতম, ${esc(currentUser.role)}</div>
-              <div style="font-size:19px; font-weight:700;">${esc(currentUser.name)}</div>
+              <div style="font-size:12px; opacity:0.88; letter-spacing:0.3px;">স্বাগতম, ${esc(currentUser.role)}</div>
+              <div style="font-size:20px; font-weight:700; margin-top:2px;">${esc(currentUser.name)}</div>
             </div>
-            <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">অ্যাডমিন প্যানেল</span>
+            <span class="badge" style="background:rgba(255,255,255,0.2); backdrop-filter:blur(6px); color:#fff; border:1px solid rgba(255,255,255,0.25); padding:5px 10px;">🛡️ অ্যাডমিন প্যানেল</span>
           </div>
-          <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.2); display:flex; justify-content:space-between;">
+          <div style="margin-top:16px; padding:12px; background:rgba(255,255,255,0.12); border-radius:12px; border:1px solid rgba(255,255,255,0.18); display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1;">
             <div>
-              <div style="font-size:11px; opacity:0.85;">হাতে নগদ / তহবিল স্থিতি</div>
-              <div style="font-size:21px; font-weight:700;">${taka(t.cashInHand)}</div>
+              <div style="font-size:11px; opacity:0.88;">💵 হাতে নগদ / তহবিল স্থিতি</div>
+              <div style="font-size:23px; font-weight:700; margin-top:2px;">${taka(t.cashInHand)}</div>
             </div>
-            <div style="text-align:right;">
-              <div style="font-size:11px; opacity:0.85;">সক্রিয় সদস্য</div>
-              <div style="font-size:21px; font-weight:700;">${toBn(activeMembers.length)} জন</div>
+            <div style="text-align:right; border-left:1px solid rgba(255,255,255,0.22); padding-left:14px;">
+              <div style="font-size:11px; opacity:0.88;">👥 সক্রিয় সদস্য</div>
+              <div style="font-size:22px; font-weight:700; margin-top:2px;">${toBn(activeMembers.length)} <span style="font-size:13px; font-weight:500;">জন</span></div>
             </div>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="stat-card">
-            <div class="stat-label">মোট সঞ্চয় তহবিল</div>
-            <div class="stat-value">${taka(t.totalSavings)}</div>
+        <div class="grid-2" style="gap:10px; margin-bottom:12px;">
+          <div class="stat-card" style="background:linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%); border:1px solid #A7F3D0; border-left:4px solid #059669; box-shadow:0 4px 12px rgba(5,150,105,0.08);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="stat-label" style="margin:0; font-weight:600;">মোট সঞ্চয় তহবিল</span>
+              <span style="font-size:16px;">💰</span>
+            </div>
+            <div class="stat-value" style="color:#065F46; font-size:19px;">${taka(t.totalSavings)}</div>
           </div>
-          <div class="stat-card warn">
-            <div class="stat-label">মাঠে বকেয়া ঋণ</div>
-            <div class="stat-value">${taka(t.totalLoanOutstanding)}</div>
+
+          <div class="stat-card warn" style="background:linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%); border:1px solid #FDE68A; border-left:4px solid #D97706; box-shadow:0 4px 12px rgba(217,119,6,0.08);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="stat-label" style="margin:0; font-weight:600;">মাঠে বকেয়া ঋণ</span>
+              <span style="font-size:16px;">📤</span>
+            </div>
+            <div class="stat-value" style="color:#B45309; font-size:19px;">${taka(t.totalLoanOutstanding)}</div>
           </div>
-          <div class="stat-card info">
-            <div class="stat-label">অন্যান্য আয়</div>
-            <div class="stat-value">${taka(t.otherIncome)}</div>
+
+          <div class="stat-card info" style="background:linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%); border:1px solid #BFDBFE; border-left:4px solid #2563EB; box-shadow:0 4px 12px rgba(37,99,235,0.08);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="stat-label" style="margin:0; font-weight:600;">অন্যান্য আয়/মুনাফা</span>
+              <span style="font-size:16px;">📈</span>
+            </div>
+            <div class="stat-value" style="color:#1D4ED8; font-size:19px;">${taka(t.otherIncome)}</div>
           </div>
-          <div class="stat-card danger">
-            <div class="stat-label">মোট ব্যয়</div>
-            <div class="stat-value">${taka(t.totalExpense)}</div>
+
+          <div class="stat-card danger" style="background:linear-gradient(180deg, #FFFFFF 0%, #FEF2F2 100%); border:1px solid #FECACA; border-left:4px solid #DC2626; box-shadow:0 4px 12px rgba(220,38,38,0.08);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="stat-label" style="margin:0; font-weight:600;">মোট ব্যয়</span>
+              <span style="font-size:16px;">📉</span>
+            </div>
+            <div class="stat-value" style="color:#B91C1C; font-size:19px;">${taka(t.totalExpense)}</div>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" style="box-shadow:0 6px 18px rgba(15,23,42,0.06); border:1px solid #E2E8F0;">
           <div class="card-header">
-            <h3 class="card-title">চলতি মাস (${selectedMonth}) সঞ্চয় আদায়</h3>
-            <span class="badge badge-green">${toBn(paidThisMonth.size)} / ${toBn(activeMembers.length)} জন</span>
+            <h3 class="card-title">📅 চলতি মাস (${selectedMonth}) সঞ্চয় আদায়</h3>
+            <span class="badge badge-green" style="font-weight:700;">${toBn(paidThisMonth.size)} / ${toBn(activeMembers.length)} জন</span>
           </div>
-          <div class="progress-wrap"><div class="progress-fill" style="width:${collectionPct}%;"></div></div>
-          <div class="list-sub" style="display:flex; justify-content:space-between;">
-            <span>আদায়ের হার: ${toBn(collectionPct)}%</span>
-            <span>বাকি: ${toBn(Math.max(0, activeMembers.length - paidThisMonth.size))} জন</span>
+          <div class="progress-wrap" style="height:10px; border-radius:999px; background:#E2E8F0;">
+            <div class="progress-fill" style="width:${collectionPct}%; background:linear-gradient(90deg, #10B981, #059669); border-radius:999px;"></div>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
-            <button class="btn btn-primary btn-sm" onclick="openAddSavingModal()">+ সঞ্চয় জমা নিন</button>
-            <button class="btn btn-outline btn-sm" onclick="openIssueLoanModal()">+ নতুন ঋণ দিন</button>
+          <div class="list-sub" style="display:flex; justify-content:space-between; margin-top:6px; margin-bottom:12px; font-weight:600;">
+            <span style="color:#059669;">আদায়ের হার: ${toBn(collectionPct)}%</span>
+            <span style="color:#DC2626;">বাকি: ${toBn(Math.max(0, activeMembers.length - paidThisMonth.size))} জন</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <button class="btn btn-primary btn-sm" style="padding:10px; font-weight:700; box-shadow:0 4px 10px rgba(15,123,70,0.25);" onclick="openAddSavingModal()">➕ সঞ্চয় জমা নিন</button>
+            <button class="btn btn-outline btn-sm" style="padding:10px; font-weight:700; border-width:1.5px;" onclick="openIssueLoanModal()">💳 নতুন ঋণ দিন</button>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" style="box-shadow:0 6px 18px rgba(15,23,42,0.06); border:1px solid #E2E8F0;">
           <div class="card-header">
-            <h3 class="card-title">সাম্প্রতিক লেনদেন</h3>
-            <button class="btn btn-sm btn-outline" onclick="switchTab('reports')">সব দেখুন</button>
+            <h3 class="card-title">⚡ সাম্প্রতিক লেনদেন</h3>
+            <button class="btn btn-sm btn-outline" onclick="switchTab('reports')">সব দেখুন →</button>
           </div>
-          ${recentLedger.length === 0 ? '<p class="list-sub">এখনো কোনো লেনদেন যুক্ত হয়নি।</p>' : recentLedger.map(item => `
-            <div class="list-item">
+          ${recentLedger.length === 0 ? '<p class="list-sub">এখনো কোনো লেনদেন যুক্ত হয়নি</p>' : recentLedger.map(item => `
+            <div class="list-item" style="padding:10px 0;">
+              <div style="width:36px; height:36px; border-radius:10px; background:${item.sign === '+' ? '#ECFDF5' : '#FEF2F2'}; color:${item.sign === '+' ? '#059669' : '#DC2626'}; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; flex-shrink:0;">
+                ${item.sign === '+' ? '↓' : '↑'}
+              </div>
               <div class="list-main">
-                <div class="list-title">${esc(item.title)}</div>
+                <div class="list-title" style="font-size:14px;">${esc(item.title)}</div>
                 <div class="list-sub">${toBn(item.date)} • ${esc(item.typeLabel)}</div>
               </div>
-              <div style="text-align:right; font-weight:700; color:${item.sign === '+' ? 'var(--primary)' : 'var(--danger)'};">
+              <div style="text-align:right; font-weight:700; font-size:14px; color:${item.sign === '+' ? '#059669' : '#DC2626'};">
                 ${item.sign}${taka(item.amount)}
               </div>
             </div>
