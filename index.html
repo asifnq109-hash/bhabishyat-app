@@ -1180,9 +1180,10 @@
                   <div class="list-title">${esc(m.name)}</div>
                   <div class="list-sub">মোট সঞ্চয়: ${taka(allTimeSum)}</div>
                 </div>
-                <div>
+                <div style="display:flex;align-items:center;gap:6px;">
                   ${paidSum > 0
-                    ? `<span class="badge badge-green">জমা: ${taka(paidSum)}</span>`
+                    ? `<span class="badge badge-green">জমা: ${taka(paidSum)}</span>
+                       <button class="btn btn-soft-danger btn-sm" style="padding:4px 8px;" title="ডিলিট" onclick="deleteMonthSaving('${m.id}')">🗑️</button>`
                     : `<button class="btn btn-primary btn-sm" onclick="openAddSavingModal('${m.id}')">জমা নিন</button>`
                   }
                 </div>
@@ -1191,6 +1192,22 @@
           }).join('')}
         </div>
       `;
+    }
+
+    async function deleteMonthSaving(memberId) {
+      if (!isAdmin(currentUser)) return;
+      const m = getMember(memberId);
+      const records = dataState.savings.filter(s => s.memberId === memberId && s.month === selectedMonth);
+      if (records.length === 0) return;
+      if (!confirm(`আপনি কি নিশ্চিতভাবে ${m.name}-এর ${selectedMonth} মাসের সঞ্চয় জমা ডিলিট করতে চান?`)) return;
+      try {
+        for (const r of records) {
+          await deleteDoc(doc(db, 'savings', r.id));
+        }
+        showToast('মাসিক সঞ্চয় ডিলিট করা হয়েছে');
+      } catch (err) {
+        showToast('ডিলিট করতে সমস্যা হয়েছে: ' + err.message);
+      }
     }
 
     function openAddSavingModal(preselectMemberId = '') {
@@ -1789,6 +1806,7 @@
       setLedgerFilter,
       openMemberModal,
          deleteMember,
+   deleteMonthSaving,
 
       saveMember,
       openAddSavingModal,
